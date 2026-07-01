@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent OS 控制台</title>
+    <link rel="stylesheet" href="./styles.css?v=20260701-3" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">AO</div>
+          <div>
+            <div class="brand-title">Agent OS</div>
+            <div class="brand-subtitle">Desktop Console</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-item active" data-view="overview">总览</button>
+          <button class="nav-item" data-view="orchestration">外置总控</button>
+          <button class="nav-item" data-view="checkup">系统检查</button>
+          <button class="nav-item" data-view="scan">全盘扫描</button>
+          <button class="nav-item" data-view="acquisition">能力获取</button>
+          <button class="nav-item" data-view="candidates">能力候选池</button>
+          <button class="nav-item" data-view="routing">自动分配</button>
+          <button class="nav-item" data-view="inventory">能力池</button>
+          <button class="nav-item" data-view="uninstall">卸载中心</button>
+          <button class="nav-item" data-view="activity">调用记录</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <div class="card-label">当前模式</div>
+          <div class="mode-row">
+            <span class="status-dot ok"></span>
+            <span>外置总控层</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>Agent OS 控制台</h1>
+            <p>本地桌面版 · 全局能力、项目绑定、子项目路由、调用轨迹</p>
+          </div>
+          <div class="top-actions">
+            <label class="search">
+              <span>查找</span>
+              <input id="searchInput" type="search" placeholder="skill / plugin / 项目" />
+            </label>
+            <button class="refresh-button" id="refreshStateButton" title="刷新到最新状态">刷新状态</button>
+            <button class="icon-button" id="simulateEventButton" title="记录一次模拟调用">+</button>
+            <button class="danger-button" id="openUninstallCenterButton" title="打开能力卸载中心">卸载中心</button>
+          </div>
+        </header>
+
+        <div class="system-strip">
+          <div>
+            <span class="strip-label">系统定位</span>
+            <strong>外置 Agent OS</strong>
+          </div>
+          <div>
+            <span class="strip-label">管理范围</span>
+            <strong>Codex / Claude / MCP / Skills / CLI</strong>
+          </div>
+          <div>
+            <span class="strip-label">执行策略</span>
+            <strong>先登记、再确认、后安装</strong>
+          </div>
+          <div>
+            <span class="strip-label">同步状态</span>
+            <strong id="syncStatus">等待同步</strong>
+          </div>
+        </div>
+
+        <section class="view active" id="overview">
+          <div class="metric-grid">
+            <article class="metric">
+              <span class="metric-label">Skills</span>
+              <strong id="skillCount">0</strong>
+              <small>已登记能力</small>
+            </article>
+            <article class="metric">
+              <span class="metric-label">Plugins</span>
+              <strong id="pluginCount">0</strong>
+              <small>可用插件</small>
+            </article>
+            <article class="metric">
+              <span class="metric-label">Projects</span>
+              <strong id="projectCount">0</strong>
+              <small>项目绑定</small>
+            </article>
+            <article class="metric">
+              <span class="metric-label">Agents</span>
+              <strong id="agentCount">0</strong>
+              <small>受管智能体</small>
+            </article>
+            <article class="metric">
+              <span class="metric-label">Events</span>
+              <strong id="eventCount">0</strong>
+              <small>调用记录</small>
+            </article>
+          </div>
+
+          <div class="command-grid">
+            <section class="panel status-panel">
+              <div class="panel-head">
+                <h2>下一步建议</h2>
+                <span class="pill">action</span>
+              </div>
+              <div id="nextActions" class="action-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>最近调用</h2>
+                <span class="pill muted">usage log</span>
+              </div>
+              <div id="recentEvents" class="event-list compact"></div>
+            </section>
+          </div>
+
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>项目路由</h2>
+                <span class="pill">map</span>
+              </div>
+              <div id="projectRoutes" class="route-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>系统状态</h2>
+                <span class="pill muted">check</span>
+              </div>
+              <div id="checkSummary" class="check-summary"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="orchestration">
+          <div class="layout-grid">
+            <section class="panel wide">
+              <div class="panel-head">
+                <h2>外置 Agent OS 总控层</h2>
+                <span class="pill">above agents</span>
+              </div>
+              <div class="orchestration-body">
+                <div class="route">
+                  <div class="route-title">
+                    <span>定位</span>
+                    <span class="pill">external</span>
+                  </div>
+                  <div class="event-action">
+                    Agent OS 不属于 Codex，也不属于 Claude。它是凌驾于所有 agent 之上的本地外置系统，负责登记、分配、调用、记录和卸载。
+                  </div>
+                </div>
+                <div class="route">
+                  <div class="route-title">
+                    <span>统一处理范围</span>
+                    <span class="pill muted">registry</span>
+                  </div>
+                  <div class="tag-row">
+                    <span class="tag">Codex</span>
+                    <span class="tag">Claude Code</span>
+                    <span class="tag">Skills</span>
+                    <span class="tag">Plugins</span>
+                    <span class="tag">MCP</span>
+                    <span class="tag">CLI</span>
+                    <span class="tag">Projects</span>
+                    <span class="tag">Usage Logs</span>
+                  </div>
+                </div>
+                <div class="route">
+                  <div class="route-title">
+                    <span>自动化链路</span>
+                    <span class="pill warn">router</span>
+                  </div>
+                  <div class="event-action">
+                    用户任务 -> 识别项目/子项目 -> 查询 skill-map -> 选择 agent/skill/plugin/MCP/CLI -> 执行 -> 写入调用记录 -> 判断是否需要晋升为长期能力。
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>系统操作</h2>
+                <span class="pill warn">local app</span>
+              </div>
+              <div class="binding-list">
+                <article class="binding">
+                  <div class="binding-title">
+                    <span>能力卸载中心</span>
+                    <span class="pill warn">safe remove</span>
+                  </div>
+                  <div class="binding-meta">处理 skill / MCP / agent / plugin / CLI 的解绑、禁用、卸载计划和安全移除。</div>
+                  <div class="binding-actions">
+                    <button class="small-button danger" id="openUninstallPanelButton">打开卸载中心</button>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+
+
+        <section class="view" id="checkup">
+          <div class="layout-grid">
+            <section class="panel wide">
+              <div class="panel-head">
+                <h2>系统检查</h2>
+                <span class="pill">health</span>
+              </div>
+              <div id="checkupList" class="check-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>检查说明</h2>
+                <span class="pill muted">local</span>
+              </div>
+              <div class="scan-card">
+                <strong>检查不会读取隐私内容</strong>
+                <p>这里只根据能力清单、项目绑定、候选池和调用记录做状态判断。密钥、浏览器登录态、原始聊天不会进入面板。</p>
+              </div>
+              <div id="riskBreakdown" class="mini-stack"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="scan">
+          <div class="layout-grid">
+            <section class="panel wide">
+              <div class="panel-head">
+                <h2>全盘扫描</h2>
+                <span class="pill">scan</span>
+              </div>
+              <div class="scan-modes">
+                <article class="scan-card">
+                  <div class="scan-title">快速扫描</div>
+                  <p>扫描 Codex、Claude、Agent OS 和已登记项目。适合日常刷新。</p>
+                  <button class="small-button primary" data-scan-mode="quick">生成计划</button>
+                </article>
+                <article class="scan-card">
+                  <div class="scan-title">深度扫描</div>
+                  <p>增加 Documents 项目、AGENTS、CLAUDE、MCP、package 配置。适合迁移后整理。</p>
+                  <button class="small-button primary" data-scan-mode="deep">生成计划</button>
+                </article>
+                <article class="scan-card">
+                  <div class="scan-title">全盘扫描</div>
+                  <p>只读文件名、类型和时间，不读正文。默认跳过密钥、浏览器、下载和媒体库。</p>
+                  <button class="small-button warn" data-scan-mode="full">生成计划</button>
+                </article>
+              </div>
+              <pre id="scanPlan" class="plan-box">选择一种扫描模式后，会在这里生成安全计划。</pre>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>扫描边界</h2>
+                <span class="pill warn">safe</span>
+              </div>
+              <div id="scanBoundaries" class="mini-stack"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="acquisition">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>能力获取</h2>
+              <span class="pill">已接入 GitHub</span>
+            </div>
+            <div class="acquisition-status-grid">
+              <div>
+                <span>搜索源</span>
+                <strong>GitHub 社区仓库</strong>
+              </div>
+              <div>
+                <span>本地检查</span>
+                <strong>自动比对已有能力</strong>
+              </div>
+              <div>
+                <span>处理方式</span>
+                <strong>候选池 / 替换计划</strong>
+              </div>
+            </div>
+            <div class="acquisition-search">
+              <input id="githubKeywordInput" type="search" placeholder="输入关键词，例如：抖音数据复盘" />
+              <button class="small-button primary" id="githubSearchButton">搜索</button>
+            </div>
+            <div class="route-meta acquisition-note">
+              输入中文或英文关键词；系统会自动扩展检索词，按 GitHub stars 排序显示 Top 10，并提示本地是否已有类似能力。
+            </div>
+            <div id="githubSearchStatus" class="status-line">等待输入关键词。</div>
+            <div id="githubResults" class="github-results"></div>
+          </div>
+        </section>
+
+        <section class="view" id="routing">
+          <div class="layout-grid">
+            <section class="panel wide">
+              <div class="panel-head">
+                <h2>自动分配规则</h2>
+                <span class="pill">router</span>
+              </div>
+              <div id="rulesTable" class="table"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>待确认绑定</h2>
+                <span class="pill warn">review</span>
+              </div>
+              <div id="pendingBindings" class="binding-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="candidates">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>能力候选池</h2>
+              <span class="pill warn">candidate pool</span>
+            </div>
+            <div class="route-meta acquisition-note">
+              暂时不适合直接安装、需要项目验证、或可能与现有能力重复的 skill / plugin / MCP，会先放在这里。
+            </div>
+            <div id="candidatePool" class="binding-list"></div>
+          </div>
+        </section>
+
+        <section class="view" id="inventory">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>全局能力池</h2>
+              <div class="segmented" role="tablist" aria-label="能力类型">
+                <button class="segment active" data-kind="all">全部</button>
+                <button class="segment" data-kind="skill">Skill</button>
+                <button class="segment" data-kind="plugin">Plugin</button>
+                <button class="segment" data-kind="mcp">MCP</button>
+              </div>
+            </div>
+            <div id="inventoryGrid" class="inventory-grid"></div>
+          </div>
+        </section>
+
+        <section class="view" id="uninstall">
+          <div class="layout-grid">
+            <section class="panel wide">
+              <div class="panel-head">
+                <h2>能力卸载中心</h2>
+                <span class="pill warn">capability control</span>
+              </div>
+              <div id="uninstallList" class="uninstall-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>卸载计划</h2>
+                <span class="pill muted">dry run</span>
+              </div>
+              <pre id="uninstallPlan" class="plan-box">选择一个能力后，先生成卸载计划。真正删除前会二次确认。</pre>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="activity">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>调用记录</h2>
+              <span class="pill">time line</span>
+            </div>
+            <div id="activityLog" class="event-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./agent-os-state.snapshot.js?v=20260701-3"></script>
+    <script src="./app.js?v=20260701-3"></script>
+  </body>
+</html>

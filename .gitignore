@@ -1,0 +1,15 @@
+.DS_Store
+*.zip
+*.dmg
+*.app
+node_modules/
+dist/
+build/
+.env
+.env.*
+.agent-os/
+.codex/
+.claude/
+*.log
+*.jsonl
+__pycache__/
