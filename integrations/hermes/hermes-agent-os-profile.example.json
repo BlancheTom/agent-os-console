@@ -1,0 +1,41 @@
+{
+  "name": "agent-os-hermes-profile",
+  "description": "Example profile for connecting Hermes to an Agent OS managed project.",
+  "entry_files": [
+    "AGENTS.md",
+    "PROJECT.md",
+    "HERMES.md",
+    "memory/reusable-context.md",
+    "memory/decisions.md",
+    "memory/thread-index.md"
+  ],
+  "optional_local_agent_os_files": [
+    "~/.agent-os/outputs/agent-os/inventory.compact.md",
+    "~/.agent-os/outputs/agent-os/inventory.compact.json",
+    "~/.agent-os/registry/capability-bindings/",
+    "~/.agent-os/registry/capability-candidates/",
+    "~/.agent-os/registry/usage-events.jsonl"
+  ],
+  "forbidden_paths_or_data": [
+    "API keys",
+    "tokens",
+    "cookies",
+    "session files",
+    "SSH keys",
+    "browser profiles",
+    "raw chat logs",
+    ".env files"
+  ],
+  "capability_policy": {
+    "before_install": "check_duplicates",
+    "unknown_capabilities": "candidate_pool",
+    "destructive_actions": "require_user_confirmation"
+  },
+  "memory_policy": {
+    "decisions": "memory/decisions.md",
+    "reusable_context": "memory/reusable-context.md",
+    "conversation_index": "memory/thread-index.md",
+    "temporary_work": "work/",
+    "final_outputs": "outputs/"
+  }
+}

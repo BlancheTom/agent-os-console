@@ -50,6 +50,13 @@ examples/
   PROJECT.template.md
   decisions.example.md
   reusable-context.example.md
+
+integrations/
+  hermes/
+    README.md
+    HERMES.md
+    initialization-prompt.md
+    hermes-agent-os-profile.example.json
 ```
 
 ## Quick Start
@@ -78,6 +85,23 @@ The capability acquisition page accepts Chinese or English keywords. For example
 ```
 
 The console expands the keyword, queries GitHub repositories, sorts by stars, and displays the top 10 results.
+
+## Hermes / External Agent Integration
+
+This repository includes a ready-to-copy Hermes integration pack:
+
+```text
+integrations/hermes/
+```
+
+Use it when you want an external agent such as Hermes to understand Agent OS project memory, capability inventory, candidate capabilities, and safety boundaries.
+
+The fastest path:
+
+1. Copy `integrations/hermes/initialization-prompt.md` into Hermes.
+2. Put `integrations/hermes/HERMES.md` in the project root.
+3. Let Hermes read `AGENTS.md`, `PROJECT.md`, `memory/`, and the local Agent OS inventory if available.
+4. Do not give Hermes raw tokens, cookies, session files, or private runtime logs.
 
 ## Privacy Model
 
